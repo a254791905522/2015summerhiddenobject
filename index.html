@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer Hidden Object — Find Secrets in Summer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse 110% 80% at 50% -20%, rgba(255, 213, 79, 0.45) 0%, transparent 55%),
+                radial-gradient(ellipse 70% 50% at 0% 100%, rgba(38, 198, 218, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 45% at 100% 70%, rgba(255, 138, 101, 0.18) 0%, transparent 45%),
+                linear-gradient(165deg, #0a1628 0%, #132a45 35%, #0d1f35 100%);
+            color: #b3e5fc;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .sun-rays {
+            position: fixed;
+            inset: 0;
+            background:
+                repeating-conic-gradient(from 0deg at 50% -8%, transparent 0deg 14deg, rgba(255, 235, 59, 0.03) 14deg 15deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wave-pattern {
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse 120% 40% at 50% 105%, rgba(0, 188, 212, 0.12) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 224, 130, 0.15) 0%, transparent 70%);
+            top: 8%;
+            right: -10%;
+            animation: drift 14s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb:nth-child(2) {
+            left: -12%;
+            right: auto;
+            top: 50%;
+            background: radial-gradient(circle, rgba(129, 212, 250, 0.12) 0%, transparent 70%);
+            animation-delay: -5s;
+            animation-duration: 18s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(14px, -10px); }
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            background: linear-gradient(160deg, rgba(19, 47, 76, 0.95) 0%, rgba(8, 24, 42, 0.98) 100%);
+            border: 1px solid rgba(129, 212, 250, 0.35);
+            border-radius: 24px;
+            padding: 44px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+                0 28px 56px rgba(0, 0, 0, 0.45),
+                0 0 80px rgba(0, 151, 167, 0.12);
+        }
+
+        .icon-wrap {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #ffca28 0%, #ff9800 50%, #e65100 100%);
+            box-shadow: 0 12px 32px rgba(255, 152, 0, 0.45), 0 0 28px rgba(255, 213, 79, 0.25);
+        }
+
+        .icon-wrap svg {
+            width: 72px;
+            height: 72px;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        h1 span.accent {
+            background: linear-gradient(90deg, #fff59d, #ffab40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4dd0e1;
+            margin-bottom: 26px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .chip {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(0, 151, 167, 0.22);
+            color: #80deea;
+            border: 1px solid rgba(77, 208, 225, 0.45);
+        }
+
+        .chip.sun {
+            background: rgba(255, 213, 79, 0.2);
+            color: #fff9c4;
+            border-color: rgba(255, 241, 118, 0.5);
+        }
+
+        .lead {
+            text-align: left;
+            color: #81d4fa;
+            line-height: 1.75;
+            font-size: 1.04rem;
+            margin-bottom: 26px;
+        }
+
+        .lead strong {
+            color: #fff;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            text-align: left;
+            margin-bottom: 26px;
+        }
+
+        .feature-card {
+            background: rgba(6, 28, 48, 0.8);
+            border: 1px solid rgba(77, 208, 225, 0.22);
+            border-radius: 14px;
+            padding: 16px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 213, 79, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .feature-card h3 {
+            font-size: 0.84rem;
+            color: #fff59d;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 0.87rem;
+            color: #4fc3f7;
+            line-height: 1.55;
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 16px 36px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #0a1628;
+            text-decoration: none;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #fff59d 0%, #ffb74d 100%);
+            box-shadow: 0 8px 24px rgba(255, 152, 0, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 193, 7, 0.55);
+        }
+
+        .foot {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(77, 208, 225, 0.22);
+            font-size: 0.88rem;
+            color: #4fc3f7;
+        }
+
+        .foot a {
+            color: #ffecb3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 560px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 32px 22px;
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sun-rays" aria-hidden="true"></div>
+    <div class="wave-pattern" aria-hidden="true"></div>
+    <div class="glow-orb" aria-hidden="true"></div>
+    <div class="glow-orb" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="32" r="18" fill="none" stroke="#0a1628" stroke-width="3" opacity="0.85"/>
+                <line x1="44" y1="44" x2="54" y2="54" stroke="#0a1628" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="28" cy="28" r="4" fill="#0a1628" opacity="0.35"/>
+                <circle cx="36" cy="30" r="3" fill="#0a1628" opacity="0.25"/>
+                <path d="M22 38 Q32 42 42 36" fill="none" stroke="#0a1628" stroke-width="2" opacity="0.2"/>
+            </svg>
+        </div>
+
+        <h1>Summer <span class="accent">Hidden Object</span></h1>
+        <p class="tagline">Find secrets in summer</p>
+
+        <div class="chips">
+            <span class="chip sun">Free</span>
+            <span class="chip">iOS 15+</span>
+            <span class="chip sun">Offline play</span>
+            <span class="chip">Ages 4+</span>
+        </div>
+
+        <p class="lead">
+            <strong>A relaxed hidden-object vacation on your screen.</strong> Explore bright summer scenes—beaches, resorts, tropical spots, pools, parks, and picnic areas—then spot cleverly tucked-away items at your own pace. Hundreds of objects, gentle hint support when you need it, and colorful HD artwork make every level a small sunny getaway.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Summer-themed levels</h3>
+                <p>Each stage is built around warm-weather destinations with unique object lists and fresh scenery to comb through.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Hints when stuck</h3>
+                <p>Built-in help nudges you toward tricky items so the pace stays calm instead of frustrating.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Simple, smooth controls</h3>
+                <p>Tap-to-find interaction keeps focus on observation and detail rather than complex gestures.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Brain-friendly puzzles</h3>
+                <p>Sharpen attention and visual scanning with challenges suited to casual players, families, and puzzle fans alike.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Play anywhere</h3>
+                <p>Levels are enjoyable offline once installed—ideal for travel, downtime, or quiet moments in the shade.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Game Center</h3>
+                <p>Compete on leaderboards and discover more play through Apple’s Game Center where supported.</p>
+            </div>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/summer-hidden-object/id993165620?uo=4" class="cta" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+
+        <div class="foot">
+            <a href="privacy.html">Privacy overview</a>
+        </div>
+    </div>
+</body>
+
+</html>
